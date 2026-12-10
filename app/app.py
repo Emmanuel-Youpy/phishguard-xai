@@ -195,10 +195,10 @@ if st.button("Analyse URL"):
             # Only validated URLs reach feature extraction / prediction.
             # Extract URL features
             features = extract_url_features(url)
-            print("\nURL:", url)
-            print("EXTRACTED FEATURES:")
-            for name, value in features.items():
-                print(f"{name}: {value}")
+            # print("\nURL:", url)
+            # print("EXTRACTED FEATURES:")
+            # for name, value in features.items():
+            #     print(f"{name}: {value}")
 
             features_df = pd.DataFrame(
                 [features],

@@ -18,3 +18,33 @@ data/processed/phishing_url_final_features.csv
 data/processed/phishing_url_processed.csv
 evaluation/generated/
 notebooks/.ipynb_checkpoints/
+
+# Downloaded Tranco source data
+evaluation/top-1m.csv
+
+# Local evaluation screening and review files
+evaluation/candidate_review.csv
+evaluation/manual_review_100.csv
+evaluation/validation_shortlist.csv
+evaluation/screening_results.csv
+
+# Downloaded Tranco ranking dataset
+evaluation/top-1m.csv
+
+# Local URL validation and screening records
+evaluation/candidate_review.csv
+evaluation/manual_review_100.csv
+evaluation/screening_results.csv
+evaluation/validation_shortlist.csv
+
+# Local evaluation preparation outputs
+evaluation/approved_urls.csv
+evaluation/approved_urls_100.csv
+evaluation/predictions.csv
+
+# Local datasets
+data/raw/
+data/processed/
+
+# Local patch instructions
+APPLY_PATCH_FIRST.txt

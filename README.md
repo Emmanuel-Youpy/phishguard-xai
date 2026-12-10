@@ -86,3 +86,95 @@ The saved `.pkl` model and feature list are Python pickle/joblib objects. **Load
 No actual browsing of candidate phishing domains is required to test the app's URL feature pipeline.
 
 See `docs/SUBMISSION_CHECKLIST.md` for report filename and Blackboard repository-link instructions.
+
+
+## Additional Evaluation and Model Limitations
+
+### Independent Legitimate-URL Evaluation
+
+An additional evaluation was conducted using URLs sampled from
+Tranco list 648YX (7 December 2026).
+
+The initial sample contained 450 candidate domains across three
+ranking bands. Preliminary DNS and HTTPS screening identified
+351 candidates that passed both technical checks.
+
+A further stratified sample of 100 URLs was selected for
+evaluation using the existing deployed classifier.
+
+Results:
+- Total URLs evaluated: 100
+- Predicted phishing (class 0): 100
+- Predicted legitimate (class 1): 0
+
+These results describe the model's prediction distribution.
+A false-positive rate cannot be confirmed without independently
+supportable ground-truth legitimacy evidence for every URL.
+
+The evaluation was limited to candidates that passed preliminary
+technical screening. Consequently, the findings should not be
+interpreted as representative of all Tranco domains.
+
+### URL Representation Sensitivity
+
+Diagnostic experiments revealed substantial sensitivity to URL
+formatting.
+
+For example:
+
+| URL | Prediction |
+|---|---|
+| https://www.microsoft.com | Legitimate |
+| https://www.microsoft.com/ | Phishing |
+| https://www.google.com | Legitimate |
+| https://www.google.com/ | Phishing |
+| https://www.github.com | Legitimate |
+| https://www.github.com/ | Phishing |
+
+Analysis of the available processed dataset showed that all
+134,850 legitimate-labelled records had a slash count of two.
+
+A controlled feature intervention demonstrated that changing only
+the slash-count feature from three to two reversed a prediction
+for the Microsoft URL example.
+
+These findings indicate a substantial URL-formatting sensitivity
+and suggest possible dataset-specific shortcut learning.
+
+The precise origin of this behaviour remains uncertain because
+the deployed model's original training history has not been
+fully reconstructed.
+
+### Model Provenance
+
+The deployed model is a scikit-learn HistGradientBoostingClassifier
+using 20 lexical URL features.
+
+A SHA-256 fingerprint of the deployed model was recorded in:
+
+evaluation/model_provenance_report.json
+
+Historical development metrics and results from independently
+retrained classifiers should not be interpreted as verified
+performance measurements of this exact deployed artefact.
+
+### Privacy Improvement
+
+Unnecessary debugging statements that printed user-submitted URLs
+and extracted features to the application console were removed.
+
+This change reduces the risk of exposing sensitive information
+contained in user-submitted URLs.
+
+It does not establish that all potential privacy risks have
+been eliminated.
+
+### Evaluation Files
+
+Relevant scripts and outputs are available in the evaluation/
+directory.
+
+Some downloaded source data and local validation records are
+excluded from the public repository. Results should be interpreted
+together with the documented sampling, validation and provenance
+limitations.

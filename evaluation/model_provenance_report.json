@@ -1,0 +1,110 @@
+{
+  "inspection_date_utc": "2026-12-09T18:01:42.323337+00:00",
+  "deployed_model": {
+    "path": "models\\phishing_detector_final.pkl",
+    "size_bytes": 346552,
+    "sha256": "7f3cdb5c130896365f3144b044526076c7c7de29c01a9d9370e672ea7215e8c9",
+    "last_modified_utc": "2026-10-27T18:32:46.133712+00:00",
+    "model_type": "HistGradientBoostingClassifier",
+    "classes": [
+      0,
+      1
+    ],
+    "n_features_in": 20,
+    "feature_names_in": [
+      "url_length",
+      "domain_length",
+      "path_length",
+      "query_length",
+      "tld_length",
+      "subdomain_count",
+      "is_domain_ip",
+      "digit_count",
+      "letter_count",
+      "dot_count",
+      "hyphen_count",
+      "underscore_count",
+      "slash_count",
+      "question_mark_count",
+      "equals_count",
+      "ampersand_count",
+      "at_symbol_count",
+      "percent_count",
+      "special_char_count",
+      "is_https"
+    ],
+    "training_dataset_provenance": "Not established",
+    "original_train_test_split": "Not established",
+    "original_training_seed": "Not established"
+  },
+  "feature_configuration": {
+    "path": "models\\feature_columns_final.pkl",
+    "size_bytes": 330,
+    "sha256": "8b9f6454a4943b955bb423ac705d40a8d6f48dbf10a66cd8a09652f15b67ac21",
+    "last_modified_utc": "2026-10-27T18:32:46.117866+00:00",
+    "feature_count": 20,
+    "feature_names": [
+      "url_length",
+      "domain_length",
+      "path_length",
+      "query_length",
+      "tld_length",
+      "subdomain_count",
+      "is_domain_ip",
+      "digit_count",
+      "letter_count",
+      "dot_count",
+      "hyphen_count",
+      "underscore_count",
+      "slash_count",
+      "question_mark_count",
+      "equals_count",
+      "ampersand_count",
+      "at_symbol_count",
+      "percent_count",
+      "special_char_count",
+      "is_https"
+    ]
+  },
+  "processed_dataset": {
+    "path": "data\\processed\\phishing_url_features_v2.csv",
+    "size_bytes": 10891774,
+    "sha256": "a829c695ba38497407b83a2c9306576e9bfcbae234a0f0ec3c36877c328c2966",
+    "last_modified_utc": "2026-10-27T18:32:45.609693+00:00",
+    "total_records": 235795,
+    "columns": [
+      "url_length",
+      "domain_length",
+      "path_length",
+      "query_length",
+      "tld_length",
+      "subdomain_count",
+      "is_domain_ip",
+      "digit_count",
+      "letter_count",
+      "dot_count",
+      "hyphen_count",
+      "underscore_count",
+      "slash_count",
+      "question_mark_count",
+      "equals_count",
+      "ampersand_count",
+      "at_symbol_count",
+      "percent_count",
+      "special_char_count",
+      "is_https",
+      "label"
+    ],
+    "label_distribution": {
+      "0": 100945,
+      "1": 134850
+    },
+    "confirmed_as_deployed_model_training_data": false
+  },
+  "limitations": [
+    "The original training procedure has not been recovered.",
+    "The exact data used to fit the deployed model is not confirmed.",
+    "The original training and test partitions are not confirmed.",
+    "Reproduced evaluation results must not be attributed to the deployed saved model."
+  ]
+}
